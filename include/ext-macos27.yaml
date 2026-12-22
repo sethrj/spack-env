@@ -1,0 +1,24 @@
+packages:
+  intel-tbb:
+    buildable: false
+  opengl:
+    buildable: false
+
+  apple-clang:
+    buildable: false
+    externals:
+    - spec: apple-clang@21.0.0
+      prefix: /usr
+      extra_attributes:
+        compilers:
+          c: /usr/bin/clang
+          cxx: /usr/bin/clang++
+  
+  openssh:
+    buildable: false
+    externals:
+    - spec: openssh@10.5
+      prefix: /usr
+    - spec: openssh@10.5p1
+      prefix: /usr
+

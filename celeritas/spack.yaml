@@ -1,16 +1,13 @@
 spack:
   include: # Earlier is higher precedence
-    - include/excl.yaml
+    - include/sys-challenger.yaml
     - include/reqs-nodevice.yaml
     - include/reqs-celer.yaml
     - include/prefs-hep-nogui.yaml
-    - include/ext-ubunutu24.yaml
+    - include/ext-macos27.yaml
 
-  view:
-    default:
-      root: /auto/projects/celeritas/view/nodevice
+  view: true
 
   specs:
     - $specs_celer_dev
     - $specs_celer_lib
-    - $specs_excl_util

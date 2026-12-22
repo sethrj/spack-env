@@ -1,14 +1,12 @@
 spack:
   include: # Earlier is higher precedence
-    - include/excl.yaml
+    - include/sys-challenger.yaml
     - include/reqs-nodevice.yaml
     - include/reqs-neuropix.yaml
     - include/prefs-hep-nogui.yaml
-    - include/ext-ubunutu24.yaml
+    - include/ext-macos27.yaml
 
-  view:
-    default:
-      root: /auto/projects/celeritas/view/neuropix-nodevice
+  view: true
 
   specs:
     - $specs_allpix

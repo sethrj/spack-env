@@ -1,0 +1,9 @@
+spack:
+  include:
+    - include/sys-challenger.yaml
+    - include/reqs-celer.yaml
+    - include/reqs-scale.yaml
+    - include/prefs-hep-nogui.yaml
+    - include/ext-macos27.yaml
+  specs:
+    - $specs_scale

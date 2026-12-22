@@ -1,0 +1,37 @@
+packages:
+  hdf5:
+    require:
+    - +hl
+  trilinos:
+    variants:
+      - +shared
+    require:
+      - >-
+        @14.4:16 +kokkos
+        +tpetra +ml +ifpack2 +belos +stratimikos +amesos2
+        +epetra +ifpack +anasazi  +epetraext +amesos +aztec
+        +intrepid
+  all:
+    prefer:
+      - cxxstd=17
+    providers:
+      blas: [openblas]
+      lapack: [openblas]
+      mpi: [openmpi]
+
+definitions:
+  - specs_scale:
+      - hdf5
+      - nlohmann-json
+      - pugixml
+      - py-furo
+      - py-h5py
+      - py-lxml
+      - py-myst-parser
+      - py-numpy
+      - py-pint
+      - py-sphinx
+      #- py-sphinx-rtd-theme
+      - py-sphinxcontrib-bibtex
+      #- gnds
+      - trilinos

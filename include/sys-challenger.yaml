@@ -1,0 +1,76 @@
+#-------------------------------- -*- yaml -*- ---------------------------------#
+# Copyright Celeritas contributors: see top-level COPYRIGHT file for details
+# SPDX-License-Identifier: (Apache-2.0 OR MIT)
+#-----------------------------------------------------------------------------#
+# This file is copied into the top-level directory of Celeritas during
+# individual CI build jobs. It's then modified to add packages to the
+# environment in `.github/actions/setup-spack/action.yml`.
+#-----------------------------------------------------------------------------#
+
+config:
+  install_tree:
+    projections:
+      all: "{name}/{version}/{hash:7}"
+
+mirrors:
+  local:
+    url: $spack/var/spack/mirror
+    binary: true
+    signed: false
+    autopush: false
+
+repos:
+  builtin:
+    destination: /Users/s3j/Code/spack-packages
+
+concretizer:
+  unify: true
+
+packages:
+  all:
+    prefer:
+      - "cxxstd=20"
+    variants:
+      - ~mpi
+      # Do NOT "prefer" ninja since ninja's dependencies may break
+      - generator=ninja
+      - cxxstd=20
+  covfie:
+    variants:
+      - generator=ninja
+  cmake:
+    prefer:
+      - "@4:"
+  geant4:
+    variants:
+      - generator=ninja
+  g4vg:
+    variants:
+      - generator=ninja
+  hdf5:
+    prefer:
+      - ~cxx # override cxxstd preference
+      - ~mpi
+  python:
+    version:
+      - "3.14"
+  root:
+    variants:
+      - generator=ninja
+  trilinos:
+    variants:
+      - ~mpi
+  vecgeom:
+    variants:
+      - generator=ninja
+
+  gcc:
+    buildable: false
+    externals:
+      - spec: gcc@16.2.0 languages:='c,c++,fortran'
+        prefix: /opt/homebrew/opt/gcc
+        extra_attributes:
+          compilers:
+            c: /opt/homebrew/opt/gcc/bin/gcc-16
+            cxx: /opt/homebrew/opt/gcc/bin/g++-16
+            fortran: /opt/homebrew/opt/gcc/bin/gfortran
